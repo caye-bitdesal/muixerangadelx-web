@@ -22,6 +22,9 @@ const contentBlock = z.discriminatedUnion('type', [
     type: z.literal('images'),
     images: z.array(z.string()).default([]),
     caption: z.string().optional(),
+    layout: z.enum(['full', 'center']).optional(),
+    maxWidth: z.string().optional(),
+    lightbox: z.boolean().optional(),
   }),
   z.object({
     type: z.literal('embed'),
