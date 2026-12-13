@@ -13,16 +13,22 @@ interface Props {
 const { locale, events } = Astro.props;
 const items = events.slice(0, 3);
 const slugIndex = buildEventSlugIndex(events);
+const localeTag = locale === 'va' ? 'ca-ES-valencia' : locale === 'es' ? 'es-ES' : 'en-GB';
 ---
 
-<section id="home-activities" class="bg-elx-yellow py-16 px-4 sm:px-6">
+<section
+  id="home-activities"
+  class="bg-elx-yellow py-16 px-4 sm:px-6"
+  data-locale={locale}
+  data-locale-tag={localeTag}
+>
   <div class="mx-auto max-w-7xl">
     <div class="mb-8 text-center sm:text-left">
       <h2 class="text-3xl sm:text-4xl font-bold text-elx-dark">{t(locale, 'home.activitats')}</h2>
       <p class="mt-2 text-elx-red">{t(locale, 'home.activitats.subtitle')}</p>
     </div>
 
-    <div class="grid grid-cols-2 gap-3 lg:flex lg:gap-4 lg:overflow-x-auto lg:pb-2">
+    <div class="grid grid-cols-2 gap-3 lg:flex lg:gap-4 lg:overflow-x-auto lg:pb-2" data-home-activities-grid>
       {
         items.map((event) => (
           <div class="min-w-0 lg:shrink-0 lg:w-[calc((100%-2rem)/3)] [&>a]:w-full">
@@ -52,16 +58,65 @@ const slugIndex = buildEventSlugIndex(events);
 <script>
   import { fitActivityCardImages } from '../lib/activity-card';
   import { onPageLoad } from '../lib/on-page-load';
+  import {
+    eventImage,
+    formatEventDate,
+    getUpcomingEvents,
+    listAllEvents,
+    type MuixerangaEvent,
+  } from '../lib/events';
+  import { buildEventSlugIndex, eventSlug } from '../lib/event-slug';
+  import { eventDetailPath } from '../i18n/utils';
+  import type { Locale } from '../i18n/ui';
+
+  function cardShell(event: MuixerangaEvent, locale: Locale, slug: string) {
+    const href = eventDetailPath(locale, slug);
+    const img = eventImage(event);
+    const dateLabel = formatEventDate(event.date, locale);
+    return `<div class="min-w-0 lg:shrink-0 lg:w-[calc((100%-2rem)/3)] [&>a]:w-full">
+    <a href="${href}" class="activity-card activity-card--overlay-always">
+      <div class="activity-card__media">
+        <img src="${img}" alt="${event.name.replace(/"/g, '&quot;')}" loading="lazy" />
+      </div>
+      <div class="activity-card__overlay">
+        <p class="activity-card__date">${dateLabel}</p>
+        <h3 class="activity-card__title">${event.name.replace(/</g, '&lt;')}</h3>
+      </div>
+    </a>
+  </div>`;
+  }
 
   onPageLoad(() => {
-    const section = document.querySelector('#home-activities');
+    const section = document.querySelector('#home-activities') as HTMLElement | null;
     if (!section) return;
+
+    const grid = section.querySelector('[data-home-activities-grid]') as HTMLElement | null;
+    const locale = (section.dataset.locale ?? 'va') as Locale;
 
     const fit = () => fitActivityCardImages(section);
     fit();
 
     const ac = new AbortController();
-    window.addEventListener('resize', fit, { passive: true, signal: ac.signal });
-    return () => ac.abort();
+    const { signal } = ac;
+    let cancelled = false;
+
+    listAllEvents()
+      .then((events) => {
+        if (cancelled || !grid) return;
+        const upcoming = getUpcomingEvents(events, 3);
+        if (!upcoming.length) return;
+        const slugIndex = buildEventSlugIndex(events);
+        grid.innerHTML = upcoming
+          .map((event) => cardShell(event, locale, eventSlug(event, slugIndex)))
+          .join('');
+        fit();
+      })
+      .catch(() => {});
+
+    window.addEventListener('resize', fit, { passive: true, signal });
+    return () => {
+      cancelled = true;
+      ac.abort();
+    };
   });
 </script>
