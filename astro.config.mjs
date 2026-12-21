@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://www.muixerangadelx.com',
+  site: 'https://muixerangadelx.com',
   i18n: {
     defaultLocale: 'va',
     locales: ['va', 'es', 'en'],
