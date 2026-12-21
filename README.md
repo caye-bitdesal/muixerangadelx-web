@@ -5,7 +5,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwindcss&logoColor=white)
 ![Licencia: GPL v3](https://img.shields.io/badge/licencia-GPLv3-blue)
 
-Código fuente de **[muixerangadelx.com](https://www.muixerangadelx.com)**, la web de la Muixeranga d'Elx.
+Código fuente de **[muixerangadelx.com](https://muixerangadelx.com)**, la web de la Muixeranga d'Elx.
 
 > *Fem pinya com una tabala*
 

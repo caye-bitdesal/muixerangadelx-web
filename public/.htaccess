@@ -1,0 +1,7 @@
+# Host canònic: https://muixerangadelx.com (sense www).
+# Redirigeix www.muixerangadelx.com cap a https://muixerangadelx.com amb un 301.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.muixerangadelx\.com$ [NC]
+  RewriteRule ^ https://muixerangadelx.com%{REQUEST_URI} [R=301,L]
+</IfModule>
