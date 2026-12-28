@@ -1,12 +1,31 @@
 ---
 import type { BlogContentBlock } from '../lib/blog';
 import { instagramPermalink, youtubeEmbedUrl } from '../lib/blog-embeds';
+import type { Locale } from '../i18n/ui';
 
 interface Props {
   blocks: BlogContentBlock[];
+  /** Post title, used to build the alt text of photos without a caption. */
+  title: string;
+  locale: Locale;
 }
 
-const { blocks } = Astro.props;
+const { blocks, title, locale } = Astro.props;
+
+const PHOTO_LABEL: Record<Locale, (n: number, total: number) => string> = {
+  va: (n, total) => `foto ${n} de ${total}`,
+  es: (n, total) => `foto ${n} de ${total}`,
+  en: (n, total) => `photo ${n} of ${total}`,
+};
+const totalPhotos = blocks.reduce(
+  (sum, block) => sum + (block.type === 'images' ? block.images.length : 0),
+  0,
+);
+let photoIndex = 0;
+const photoAlt = (caption?: string) => {
+  photoIndex += 1;
+  return caption?.trim() || `${title} – ${PHOTO_LABEL[locale](photoIndex, totalPhotos)}`;
+};
 
 const hasInstagramEmbed = blocks.some(
   (block) => block.type === 'embed' && block.platform === 'instagram',
@@ -43,6 +62,7 @@ const hasLightbox = blocks.some(
               ]}
             >
               {block.images.map((src) => {
+                const alt = photoAlt(block.caption);
                 const imgClasses = [
                   'bg-neutral-100',
                   singleCentered
@@ -57,7 +77,7 @@ const hasLightbox = blocks.some(
                 const img = (
                   <img
                     src={src}
-                    alt=""
+                    alt={alt}
                     class:list={imgClasses}
                     style={
                       centeredMaxWidth && centeredMaxWidth !== '50%'
@@ -72,6 +92,7 @@ const hasLightbox = blocks.some(
                     type="button"
                     class="blog-lightbox-trigger block w-full border-0 bg-transparent p-0 text-left"
                     data-lightbox-src={src}
+                    data-lightbox-alt={alt}
                   >
                     {img}
                   </button>
@@ -179,9 +200,9 @@ const hasLightbox = blocks.some(
           return;
         }
 
-        const open = (src) => {
+        const open = (src, alt = '') => {
           image.src = src;
-          image.alt = '';
+          image.alt = alt;
           dialog.showModal();
           document.body.style.overflow = 'hidden';
         };
@@ -195,7 +216,7 @@ const hasLightbox = blocks.some(
         document.querySelectorAll('.blog-lightbox-trigger').forEach((trigger) => {
           trigger.addEventListener('click', () => {
             const src = trigger.getAttribute('data-lightbox-src');
-            if (src) open(src);
+            if (src) open(src, trigger.getAttribute('data-lightbox-alt') || '');
           });
         });
 
