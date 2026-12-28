@@ -47,7 +47,7 @@ const formattedDate = new Intl.DateTimeFormat(
     <p class="mt-6 text-lg text-elx-muted leading-relaxed">{post.description}</p>
 
     <div class="mt-10 border-t border-black/10 pt-10">
-      <BlogPostBody blocks={post.content} />
+      <BlogPostBody blocks={post.content} title={post.title} locale={locale} />
     </div>
 
     <ChronicleJoinCta locale={locale} />
