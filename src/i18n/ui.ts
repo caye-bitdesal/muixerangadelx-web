@@ -152,7 +152,7 @@ export const ui = {
     'nav.contacte': 'Contacto',
     'nav.contacte.info': 'Información de contacto',
     'home.metaDescription':
-      'Colla de muixeranga de Elche: torres humanas que realizan figuras, música y tradición valenciana. Ensayamos los viernes en el CEIP Clara Campoamor. ¡Ven a probar!',
+      'Colla de muixeranga de Elche: torres humanas, figuras, música y tradición valenciana. Ensayamos los viernes en el CEIP Clara Campoamor. ¡Ven a probar!',
     'activitats.metaDescription':
       "Calendario de ensayos y actuaciones de la Muixeranga d'Elx. Filtra por tipo de actividad y consulta horario, lugar y ficha de cada evento.",
     'blog.metaDescription':

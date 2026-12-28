@@ -168,3 +168,21 @@ export function jsonLdGraph(nodes: Record<string, unknown>[]): string {
     '@graph': nodes,
   });
 }
+
+const TITLE_SUFFIX = " | Muixeranga d'Elx";
+
+/** `<title>` for a page: adds the site suffix unless that makes it too long and the title already names the colla. */
+export function seoTitle(title: string, max = 60): string {
+  const full = `${title}${TITLE_SUFFIX}`;
+  if (full.length <= max || !title.includes(SITE_NAME)) return full;
+  return title;
+}
+
+/** Meta description capped at `max` characters, cut at a word boundary. */
+export function metaDescription(text: string, max = 160): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[\s,.;:–-]+$/, '')}…`;
+}

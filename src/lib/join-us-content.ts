@@ -93,7 +93,7 @@ const content: Record<Locale, JoinUsContent> = {
   es: {
     metaTitle: "Únete a la Muixeranga d'Elx – Ven a probar, sin experiencia",
     metaDescription:
-      '¿Te apetece formar parte de la colla en Elche? Ven a un ensayo abierto: no hace falta experiencia, solo ganas de participar. Mira el próximo ensayo y escríbenos.',
+      '¿Quieres formar parte de la colla en Elche? Ven a un ensayo abierto: no hace falta experiencia, solo ganas de participar. Mira el próximo ensayo y escríbenos.',
     heroTitle: '¿Te gustaría formar parte de la Muixeranga d\'Elx?',
     heroSubtitle:
       'Conocer gente nueva, compartir buenos momentos y sumarte a una tradición viva. Aquí te esperamos.',
@@ -152,7 +152,7 @@ const content: Record<Locale, JoinUsContent> = {
   en: {
     metaTitle: "Join Muixeranga d'Elx – Come and try, no experience needed",
     metaDescription:
-      'Want to join the colla in Elx (Elche)? Come to an open rehearsal: no experience required, just willingness to take part. See the next rehearsal and get in touch.',
+      'Want to join the colla in Elx (Elche)? Come to an open rehearsal: no experience required, just the will to take part. See the next rehearsal and get in touch.',
     heroTitle: "Would you like to be part of Muixeranga d'Elx?",
     heroSubtitle:
       'Meet new people, share good moments and join a living tradition. We are waiting for you with open arms.',

@@ -29,9 +29,9 @@ export type HistoriaContent = {
 
 const content: Record<Locale, HistoriaContent> = {
   va: {
-    metaTitle: "La nostra història | Muixeranga d'Elx",
+    metaTitle: "Què és la muixeranga? Origen i història | Muixeranga d'Elx",
     metaDescription:
-      "Origen de la muixeranga a la Corona d'Aragó, el seu significat, Algemesí, la recuperació recent i la història de la Muixeranga d'Elx des de 2022.",
+      "Què és la muixeranga: origen a la Corona d'Aragó, significat, el paper d'Algemesí, la recuperació recent i la història de la Muixeranga d'Elx des de 2022.",
     heroTitle: 'La nostra història',
     heroSubtitle: 'Una dansa que ve de lluny',
     heroImageAlt:
@@ -72,9 +72,9 @@ const content: Record<Locale, HistoriaContent> = {
     closing: 'Perquè, com diem nosaltres, fem pinya com una tabala.',
   },
   es: {
-    metaTitle: "Nuestra historia | Muixeranga d'Elx",
+    metaTitle: "¿Qué es la muixeranga? Origen e historia | Muixeranga d'Elx",
     metaDescription:
-      'Origen de la muixeranga en la Corona de Aragón, qué es, el papel de Algemesí, la ola de recuperación y la historia de la Muixeranga d\'Elx desde 2022.',
+      'Qué es la muixeranga: origen en la Corona de Aragón, significado, el papel de Algemesí, la ola de recuperación y la historia de la Muixeranga d\'Elx desde 2022.',
     heroTitle: 'Nuestra historia',
     heroSubtitle: 'Una danza que viene de lejos',
     heroImageAlt:
@@ -115,9 +115,9 @@ const content: Record<Locale, HistoriaContent> = {
     closing: 'Porque, como decimos nosotros, hacemos piña como una tabala.',
   },
   en: {
-    metaTitle: "Our history | Muixeranga d'Elx",
+    metaTitle: "What is the muixeranga? History | Muixeranga d'Elx",
     metaDescription:
-      'The origins of the muixeranga in the Crown of Aragon, what it means, Algemesí’s role, the recent revival, and Muixeranga d\'Elx since 2022.',
+      'What the muixeranga is: its origins in the Crown of Aragon, its meaning, Algemesí’s role, the recent revival and the story of Muixeranga d\'Elx since 2022.',
     heroTitle: 'Our history',
     heroSubtitle: 'A dance from long ago',
     heroImageAlt:
