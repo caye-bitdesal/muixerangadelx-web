@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BlogPostView from '../../components/BlogPostView.astro';
 import { getBlogPost, getBlogSlugs } from '../../lib/blog';
+import { metaDescription, seoTitle } from '../../lib/seo';
 import { getLocaleFromUrl, localizedPath } from '../../i18n/utils';
 
 export async function getStaticPaths() {
@@ -21,8 +22,8 @@ if (!post) {
 <BaseLayout
   locale={locale}
   overlayNav
-  title={`${post.title} | Muixeranga d'Elx`}
-  description={post.description}
+  title={seoTitle(post.title)}
+  description={metaDescription(post.description)}
   ogTitle={post.title}
   ogDescription={post.description}
   ogImage={post.coverImage}

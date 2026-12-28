@@ -11,6 +11,7 @@ import {
   OG_LOCALE_BY_LOCALE,
   hreflangAlternates,
   jsonLdGraph,
+  metaDescription as capMetaDescription,
   organizationJsonLd,
   pageCanonicalUrl,
   SITE_NAME,
@@ -50,7 +51,7 @@ const {
   jsonLd = [],
 } = Astro.props;
 
-const metaDescription = description ?? t(locale, 'home.metaDescription');
+const metaDescription = capMetaDescription(description ?? t(locale, 'home.metaDescription'));
 const socialTitle = ogTitle ?? title;
 const socialDescription = ogDescription ?? metaDescription;
 const socialImagePath = ogImage ?? DEFAULT_OG_IMAGE;
